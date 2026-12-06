@@ -1,4 +1,5 @@
 from view import *
+from model import *
 import math
 
 n = 20
@@ -8,7 +9,7 @@ for i in range(n):
     u = Vec(math.cos(theta),math.sin(theta))
     pos = 10 * u
     vel = -1 * u 
-    particles.append(Particle(1,pos,vel,0.2))
+    particles.append(Particle(1,pos,vel,0.01))
 
 def no_force(dt,particles):
     pass
