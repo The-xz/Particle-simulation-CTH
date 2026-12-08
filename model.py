@@ -78,14 +78,9 @@ def gravitational_force(dt, particles, G):
         F_2 = Vec(0,0)
         for comparison_particle in particles:
             if main_particle != comparison_particle:
-                r = main_particle.position.__sub__(comparison_particle.position).norm()
-                F = (G * main_particle.mass * comparison_particle.mass)/(r**2)
-                factor = F/r
-                F_temp = main_particle.position.__sub__(comparison_particle.position).__rmul__(factor)
-                print(f"r: {r}, F: {F}, F_temp: {F_temp}")
-                F_2 = F_2.__add__(F_temp)
-        print(f"F_2: {F_2}")
-        print(f"1: {main_particle.velocity}")
-        print(f"2: {main_particle.apply_force(dt, F_2)}")
-        main_particle.velocity = main_particle.velocity.__add__(main_particle.apply_force(dt, F_2))        
-        print(f"3: {main_particle.velocity}\n")
+                r = main_particle.position.__sub__(comparison_particle.position)
+                F = (G * main_particle.mass * comparison_particle.mass)/((r.norm())**2)
+                factor = F/r.norm()
+                F_temp = r.__rmul__(factor)
+                F_2 = F_2.__sub__(F_temp)
+        main_particle.velocity = main_particle.velocity.__add__(main_particle.apply_force(dt, F_2))

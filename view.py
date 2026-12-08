@@ -8,9 +8,7 @@ canvas = Canvas(root, bg="white", width=1000, height=700)
 canvas.pack()
 
 def to_canvas_coords(canvas, u):
-    if type(u) == Vec:
-        u = u.get_coords()
-    
+    u = u.get_coords()
     u = (u[0], -u[1]) # I don't like that this is the inverted y axis =/
     v = canvas.winfo_reqwidth()/2 , canvas.winfo_reqheight()/2
     
@@ -33,17 +31,17 @@ def create_oval(canvas, particle):
 def simulation_loop(f, timestep, particles):
     dt = timestep
     dict = {}
-    f(dt, particles, 75)
     
     for particle in particles:
         o = create_oval(canvas, particle)
         dict[particle] = o
                   
     while True:
+        time.sleep(0.1)
+        f(dt, particles, 0.01)
         for o in dict:
             pos = dict[o]
             vectors = o.bounding_box()
             o.inertial_move(dt)
             move_oval_to(canvas, pos, vectors[0], vectors[1])
-        #print(particles[0].position)
         canvas.update()
