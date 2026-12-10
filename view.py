@@ -38,7 +38,7 @@ def simulation_loop(f, timestep, particles):
                   
     while True:
         time.sleep(0.1)
-        f(dt, particles, 0.01)
+        f()
         for o in dict:
             pos = dict[o]
             vectors = o.bounding_box()

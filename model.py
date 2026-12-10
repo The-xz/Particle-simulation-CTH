@@ -1,7 +1,5 @@
 import math
 
-# Task (2/12): Define a class Vec
-
 class Vec():
     
     def __init__(self, x, y):
@@ -38,8 +36,6 @@ class Vec():
     
     def get_coords(self):
         return (self.x, self.y)
-    
-# Task (3/12): Additionally define a function dot(u, v)
 
 def dot(u, v):
     u = u.get_coords()
@@ -47,8 +43,6 @@ def dot(u, v):
     dot_product = u[0] * v[0] + u[1] * v[1]
     return dot_product
 
-
-# Task (4/12): Create a class Particle
 class Particle():
     
     def __init__(self, mass, position, velocity, radius):
@@ -57,7 +51,6 @@ class Particle():
         self.velocity = velocity
         self.radius = radius
     
-    # position = (t_1 - t_0)a + v_0
     def inertial_move(self, dt):
         self.position = dt * self.velocity + self.position
     
@@ -75,12 +68,11 @@ class Particle():
     
 def gravitational_force(dt, particles, G):
     for main_particle in particles:
-        F_2 = Vec(0,0)
         for comparison_particle in particles:
             if main_particle != comparison_particle:
                 r = main_particle.position.__sub__(comparison_particle.position)
                 F = (G * main_particle.mass * comparison_particle.mass)/((r.norm())**2)
                 factor = F/r.norm()
                 F_temp = r.__rmul__(factor)
-                F_2 = F_2.__sub__(F_temp)
+                F_2 = F_temp.__rmul__(-1)
         main_particle.velocity = main_particle.velocity.__add__(main_particle.apply_force(dt, F_2))
